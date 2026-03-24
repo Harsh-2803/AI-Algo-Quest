@@ -144,10 +144,10 @@ export default function SortingGame({ onSolved, initialArray, forcedArray, isAge
   return (
     <div className="space-y-4">
       {done && !isAgentSolving && (
-        <div className="bg-emerald-900/50 border border-emerald-500 rounded-xl p-3 text-center">
+        <div className="bg-green-900/50 border border-green-500 rounded-xl p-3 text-center">
           <div className="text-2xl">🎉</div>
-          <div className="text-emerald-400 font-bold">{ALGO_INFO[algo].name} Complete!</div>
-          <div className="text-emerald-300 text-sm">{steps} comparisons made</div>
+          <div className="text-green-400 font-bold">{ALGO_INFO[algo].name} Complete!</div>
+          <div className="text-green-300 text-sm">{steps} comparisons made</div>
         </div>
       )}
 
@@ -169,7 +169,7 @@ export default function SortingGame({ onSolved, initialArray, forcedArray, isAge
       {/* Info */}
       <div className="bg-slate-800/50 rounded-lg px-3 py-2 text-sm flex gap-4 items-center border border-slate-700">
         <span className="text-slate-400">{ALGO_INFO[algo].desc}</span>
-        <span className="ml-auto text-purple-400 font-mono text-xs whitespace-nowrap">{ALGO_INFO[algo].complexity}</span>
+        <span className="ml-auto text-green-400 font-mono text-xs whitespace-nowrap">{ALGO_INFO[algo].complexity}</span>
       </div>
 
       {/* Bars */}
@@ -180,7 +180,7 @@ export default function SortingGame({ onSolved, initialArray, forcedArray, isAge
           const isSorted = sorted.includes(i) && !running;
           const pct = (val / maxVal) * 100;
           let color = '#7C3AED';
-          if (isSorted) color = '#10B981';
+          if (isSorted) color = '#86EFAC';
           else if (isSwapping) color = '#EF4444';
           else if (isComparing) color = '#F59E0B';
           return (
@@ -204,7 +204,7 @@ export default function SortingGame({ onSolved, initialArray, forcedArray, isAge
       <div className="flex gap-4 text-xs text-slate-400">
         <span className="flex items-center gap-1"><span className="w-3 h-3 rounded bg-amber-500 inline-block"></span>Comparing</span>
         <span className="flex items-center gap-1"><span className="w-3 h-3 rounded bg-red-500 inline-block"></span>Swapping</span>
-        <span className="flex items-center gap-1"><span className="w-3 h-3 rounded bg-emerald-500 inline-block"></span>Sorted</span>
+        <span className="flex items-center gap-1"><span className="w-3 h-3 rounded bg-green-500 inline-block"></span>Sorted</span>
         <span className="ml-auto">Steps: <span className="text-white font-bold">{steps}</span></span>
       </div>
 
@@ -212,7 +212,7 @@ export default function SortingGame({ onSolved, initialArray, forcedArray, isAge
       <div className="flex items-center gap-3 text-sm text-slate-400">
         <span>Speed:</span>
         <input type="range" min={50} max={700} value={700 - speed + 50} onChange={e => setSpeed(700 - Number(e.target.value) + 50)}
-          className="flex-1 accent-purple-500" disabled={running || !!forcedArray} />
+          className="flex-1 accent-green-500" disabled={running || !!forcedArray} />
         <span>{speed < 200 ? '⚡ Fast' : speed > 500 ? '🐢 Slow' : '⏩ Med'}</span>
       </div>
 

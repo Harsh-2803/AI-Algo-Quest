@@ -94,11 +94,11 @@ export default function NQueensBoard({ size = 8, onSolved, onStateChange, forced
           <div className="p-4 bg-slate-800/40 rounded-xl border border-white/5 space-y-2">
             <div className="flex justify-between items-center text-sm">
               <span className="text-slate-400 font-medium">Queens Active</span>
-              <span className="text-cyan-400 font-bold">{queens.filter((q: number) => q !== -1).length} / {size}</span>
+              <span className="text-green-400 font-bold">{queens.filter((q: number) => q !== -1).length} / {size}</span>
             </div>
             <div className="w-full bg-slate-950 h-2 rounded-full overflow-hidden">
               <div 
-                className="h-full bg-gradient-to-r from-cyan-500 to-blue-500 transition-all duration-500"
+                className="h-full bg-gradient-to-r from-green-500 to-green-500 transition-all duration-500"
                 style={{ width: `${(queens.filter((q: number) => q !== -1).length / size) * 100}%` }}
               />
             </div>
@@ -126,7 +126,7 @@ export default function NQueensBoard({ size = 8, onSolved, onStateChange, forced
                     onSolved?.(size, Date.now() - startTime);
                   }
                 }}
-                className="px-6 py-4 bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 text-white rounded-xl transition-all font-black text-xs uppercase tracking-widest shadow-xl shadow-purple-900/20"
+                className="px-6 py-4 bg-gradient-to-r from-green-600 to-green-600 hover:from-green-500 hover:to-green-500 text-white rounded-xl transition-all font-black text-xs uppercase tracking-widest shadow-xl shadow-green-900/20"
               >
                 🤖 Master Auto-solve
               </button>

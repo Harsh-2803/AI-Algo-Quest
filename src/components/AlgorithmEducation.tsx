@@ -40,14 +40,14 @@ export default function AlgorithmEducation({
       </div>
 
       {/* How It Works */}
-      <div className="bg-blue-900 bg-opacity-30 border border-blue-700 p-6 rounded-lg">
-        <h3 className="text-xl font-bold text-blue-300 mb-4 flex items-center gap-2">
+      <div className="bg-green-900 bg-opacity-30 border border-green-700 p-6 rounded-lg">
+        <h3 className="text-xl font-bold text-green-300 mb-4 flex items-center gap-2">
           <span>⚙️</span> How It Works
         </h3>
         <ol className="space-y-3">
           {howItWorks.map((step, idx) => (
             <li key={idx} className="flex items-start gap-3">
-              <span className="bg-blue-600 text-white font-bold rounded-full w-8 h-8 flex items-center justify-center flex-shrink-0">
+              <span className="bg-green-600 text-white font-bold rounded-full w-8 h-8 flex items-center justify-center flex-shrink-0">
                 {idx + 1}
               </span>
               <span className="text-slate-200 pt-1">{step}</span>
@@ -65,14 +65,14 @@ export default function AlgorithmEducation({
       </div>
 
       {/* Real World Examples */}
-      <div className="bg-purple-900 bg-opacity-30 border border-purple-700 p-6 rounded-lg">
-        <h3 className="text-xl font-bold text-purple-300 mb-4 flex items-center gap-2">
+      <div className="bg-green-900 bg-opacity-30 border border-green-700 p-6 rounded-lg">
+        <h3 className="text-xl font-bold text-green-300 mb-4 flex items-center gap-2">
           <span>🌍</span> Real-World Applications
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {realWorldExamples.map((example, idx) => (
             <div key={idx} className="flex items-start gap-2">
-              <span className="text-purple-300 text-lg">→</span>
+              <span className="text-green-300 text-lg">→</span>
               <p className="text-slate-200">{example}</p>
             </div>
           ))}
@@ -81,14 +81,14 @@ export default function AlgorithmEducation({
 
       {/* Advantages & Disadvantages */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="bg-emerald-900 bg-opacity-30 border border-emerald-700 p-6 rounded-lg">
-          <h3 className="text-lg font-bold text-emerald-300 mb-3 flex items-center gap-2">
+        <div className="bg-green-900 bg-opacity-30 border border-green-700 p-6 rounded-lg">
+          <h3 className="text-lg font-bold text-green-300 mb-3 flex items-center gap-2">
             <span>✅</span> Advantages
           </h3>
           <ul className="space-y-2">
             {advantages.map((adv, idx) => (
               <li key={idx} className="flex items-start gap-2 text-sm text-slate-200">
-                <span className="text-emerald-400">•</span>
+                <span className="text-green-400">•</span>
                 <span>{adv}</span>
               </li>
             ))}

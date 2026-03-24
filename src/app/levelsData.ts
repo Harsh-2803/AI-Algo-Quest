@@ -421,7 +421,7 @@ export const algorithmWorlds: AlgorithmWorld[] = [
     name: "Breadth Finder",
     description: "Explore level by level to find shortest paths",
     icon: "🌊",
-    color: "from-blue-500 to-blue-700",
+    color: "from-green-300 to-green-500",
     levels: bfsLevels,
     unlocked: true
   },
@@ -430,7 +430,7 @@ export const algorithmWorlds: AlgorithmWorld[] = [
     name: "Deep Diver",
     description: "Go deep to explore all paths and detect cycles",
     icon: "🕳️",
-    color: "from-purple-500 to-purple-700",
+    color: "from-green-300 to-green-500",
     levels: dfsLevels,
     unlocked: true
   },
@@ -457,7 +457,7 @@ export const algorithmWorlds: AlgorithmWorld[] = [
     name: "Optimization Expert",
     description: "Solve real-world optimization and map coloring problems",
     icon: "⚙️",
-    color: "from-emerald-500 to-emerald-700",
+    color: "from-green-300 to-green-500",
     levels: constraintLevels,
     unlocked: true
   },
@@ -466,7 +466,7 @@ export const algorithmWorlds: AlgorithmWorld[] = [
     name: "The Organizer",
     description: "Watch how elements bubble, select, and insert into place",
     icon: "📊",
-    color: "from-cyan-500 to-cyan-700",
+    color: "from-green-300 to-green-500",
     levels: sortingLevels,
     unlocked: true
   }

@@ -122,7 +122,7 @@ export default function GraphVisualizer({
       .attr("r", 25)
       .attr("fill", "none")
       .attr("stroke", (d: any) => {
-        if (d.id === startNode) return "#10B981";
+        if (d.id === startNode) return "#86EFAC";
         if (d.id === endNode) return "#F59E0B";
         if (highlight.includes(d.id)) return "#06B6D4";
         return "none";
@@ -200,9 +200,9 @@ export default function GraphVisualizer({
   return (
     <div className="overflow-hidden rounded-xl border border-slate-700 shadow-inner" style={{ background: 'linear-gradient(135deg, #020617 0%, #0f172a 100%)' }}>
       <div className="px-4 py-2 border-b border-slate-800 flex items-center gap-4 text-[10px] text-slate-500 font-medium uppercase tracking-tight">
-        <div className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]"></span> Start</div>
+        <div className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-green-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]"></span> Start</div>
         <div className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-amber-500 shadow-[0_0_8px_rgba(245,158,11,0.5)]"></span> End</div>
-        <div className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-cyan-500 shadow-[0_0_8px_rgba(6,182,212,0.5)]"></span> Path</div>
+        <div className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-green-500 shadow-[0_0_8px_rgba(6,182,212,0.5)]"></span> Path</div>
         <div className="ml-auto opacity-70">Click to Select • Drag to Move</div>
       </div>
       <svg ref={ref} width="100%" height="500" viewBox="0 0 700 500" preserveAspectRatio="xMidYMid meet" />

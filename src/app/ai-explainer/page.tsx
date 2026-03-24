@@ -107,7 +107,7 @@ export default function AIExplainerPage() {
         <div className="text-5xl mb-3">🧠</div>
         <h1 className="text-4xl font-bold text-white mb-2">AI Code Explainer</h1>
         <p className="text-slate-400 text-lg">Paste any algorithm code — Gemini AI will analyze and explain it</p>
-        <div className="mt-2 inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs text-purple-300"
+        <div className="mt-2 inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs text-green-300"
           style={{ background: 'rgba(124,58,237,0.2)', border: '1px solid rgba(124,58,237,0.4)' }}>
           <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
           Powered by Google Gemini AI
@@ -138,7 +138,7 @@ export default function AIExplainerPage() {
           <textarea
             value={code}
             onChange={e => setCode(e.target.value)}
-            className="w-full h-72 p-4 rounded-xl text-sm font-mono text-green-300 resize-none outline-none focus:ring-2 focus:ring-purple-500"
+            className="w-full h-72 p-4 rounded-xl text-sm font-mono text-green-300 resize-none outline-none focus:ring-2 focus:ring-green-500"
             style={{ background: '#0D1117', border: '1px solid rgba(124,58,237,0.4)', lineHeight: 1.6 }}
             placeholder="// Paste any algorithm here...
 function bfs(graph, start) {
@@ -177,12 +177,12 @@ function bfs(graph, start) {
           )}
 
           {loading && (
-            <div className="h-72 rounded-xl border border-purple-800/50 flex flex-col items-center justify-center"
+            <div className="h-72 rounded-xl border border-green-800/50 flex flex-col items-center justify-center"
               style={{ background: 'rgba(124,58,237,0.05)' }}>
               <div className="text-4xl mb-3 animate-bounce">🧠</div>
-              <div className="text-purple-400 text-sm">Gemini is analyzing your code...</div>
+              <div className="text-green-400 text-sm">Gemini is analyzing your code...</div>
               <div className="flex gap-1 mt-3">
-                {[0,1,2].map(i => <span key={i} className="w-2 h-2 bg-purple-500 rounded-full animate-bounce" style={{ animationDelay: `${i*150}ms` }}></span>)}
+                {[0,1,2].map(i => <span key={i} className="w-2 h-2 bg-green-500 rounded-full animate-bounce" style={{ animationDelay: `${i*150}ms` }}></span>)}
               </div>
             </div>
           )}
@@ -191,14 +191,14 @@ function bfs(graph, start) {
             <div className="space-y-3 overflow-y-auto" style={{ maxHeight: '480px' }}>
               {/* Algorithm Name */}
               <div className="rounded-xl p-4" style={{ background: 'linear-gradient(135deg, rgba(124,58,237,0.2), rgba(6,182,212,0.15))', border: '1px solid rgba(124,58,237,0.4)' }}>
-                <div className="text-xs text-purple-400 font-semibold mb-1">ALGORITHM DETECTED</div>
+                <div className="text-xs text-green-400 font-semibold mb-1">ALGORITHM DETECTED</div>
                 <div className="text-white font-bold text-xl">{analysis.algorithmName || 'Algorithm'}</div>
               </div>
 
               {/* Explanation */}
               {analysis.explanation && (
                 <div className="bg-slate-800/60 rounded-xl p-4 border border-slate-700">
-                  <div className="text-xs text-cyan-400 font-semibold mb-2">💡 EXPLANATION</div>
+                  <div className="text-xs text-green-400 font-semibold mb-2">💡 EXPLANATION</div>
                   <p className="text-slate-200 text-sm leading-relaxed">{analysis.explanation}</p>
                 </div>
               )}
@@ -210,8 +210,8 @@ function bfs(graph, start) {
                     <div className="text-xs text-amber-400 font-semibold mb-1">⏱ TIME</div>
                     <div className="text-white font-mono text-sm">{analysis.timeComplexity}</div>
                   </div>
-                  <div className="bg-blue-900/20 rounded-xl p-3 border border-blue-800/30">
-                    <div className="text-xs text-blue-400 font-semibold mb-1">💾 SPACE</div>
+                  <div className="bg-green-900/20 rounded-xl p-3 border border-green-800/30">
+                    <div className="text-xs text-green-400 font-semibold mb-1">💾 SPACE</div>
                     <div className="text-white font-mono text-sm">{analysis.spaceComplexity}</div>
                   </div>
                 </div>
@@ -220,7 +220,7 @@ function bfs(graph, start) {
               {/* Key Steps */}
               {analysis.keySteps && analysis.keySteps.length > 0 && (
                 <div className="bg-slate-800/60 rounded-xl p-4 border border-slate-700">
-                  <div className="text-xs text-emerald-400 font-semibold mb-2">📋 KEY STEPS</div>
+                  <div className="text-xs text-green-400 font-semibold mb-2">📋 KEY STEPS</div>
                   <ol className="space-y-1 list-decimal list-inside">
                     {analysis.keySteps.map((s: string, i: number) => (
                       <li key={i} className="text-slate-300 text-sm">{s}</li>

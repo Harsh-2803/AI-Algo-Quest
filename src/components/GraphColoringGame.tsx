@@ -17,7 +17,7 @@ type Props = {
 const COLORS = [
   { name: 'Red', bg: '#EF4444', light: '#FCA5A5' },
   { name: 'Blue', bg: '#3B82F6', light: '#93C5FD' },
-  { name: 'Green', bg: '#10B981', light: '#6EE7B7' },
+  { name: 'Green', bg: '#86EFAC', light: '#6EE7B7' },
   { name: 'Yellow', bg: '#F59E0B', light: '#FCD34D' },
   { name: 'Purple', bg: '#8B5CF6', light: '#C4B5FD' },
 ];
@@ -128,10 +128,10 @@ export default function GraphColoringGame({ nodes = DEFAULT_NODES, edges = DEFAU
   return (
     <div className="space-y-4">
       {solved && !isAgentSolving && (
-        <div className="bg-emerald-900/50 border border-emerald-500 rounded-xl p-3 text-center">
+        <div className="bg-green-900/50 border border-green-500 rounded-xl p-3 text-center">
           <div className="text-2xl mb-1">🎨</div>
-          <div className="text-emerald-400 font-bold">Graph colored! Used {colorsUsed} colors.</div>
-          {colorsUsed <= 3 && <div className="text-emerald-300 text-sm">Excellent - near-optimal coloring! 🏆</div>}
+          <div className="text-green-400 font-bold">Graph colored! Used {colorsUsed} colors.</div>
+          {colorsUsed <= 3 && <div className="text-green-300 text-sm">Excellent - near-optimal coloring! 🏆</div>}
         </div>
       )}
 

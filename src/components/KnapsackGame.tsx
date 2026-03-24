@@ -105,10 +105,10 @@ export default function KnapsackGame({ items = DEFAULT_ITEMS, capacity = 10, onS
   return (
     <div className="space-y-4">
       {solved && !isAgentSolving && (
-        <div className="bg-emerald-900/50 border border-emerald-500 rounded-xl p-4 text-center animate-pulse">
+        <div className="bg-green-900/50 border border-green-500 rounded-xl p-4 text-center animate-pulse">
           <div className="text-3xl mb-1">🏆</div>
-          <div className="text-emerald-400 font-bold text-lg">Perfect! Optimal solution found!</div>
-          <div className="text-emerald-300 text-sm">You maximized value: ${totalValue}</div>
+          <div className="text-green-400 font-bold text-lg">Perfect! Optimal solution found!</div>
+          <div className="text-green-300 text-sm">You maximized value: ${totalValue}</div>
         </div>
       )}
 
@@ -116,20 +116,20 @@ export default function KnapsackGame({ items = DEFAULT_ITEMS, capacity = 10, onS
       <div className="bg-slate-700/50 rounded-xl p-4 border border-slate-600">
         <div className="flex justify-between items-center mb-2">
           <span className="text-slate-300 text-sm font-semibold">🎒 Bag Capacity</span>
-          <span className={`text-sm font-bold ${overCapacity ? 'text-red-400' : 'text-emerald-400'}`}>
+          <span className={`text-sm font-bold ${overCapacity ? 'text-red-400' : 'text-green-400'}`}>
             {totalWeight}/{capacity} kg
           </span>
         </div>
         <div className="w-full bg-slate-600 rounded-full h-4 overflow-hidden">
           <div
-            className={`h-full rounded-full transition-all duration-500 ${overCapacity ? 'bg-red-500' : weightPct > 80 ? 'bg-yellow-500' : 'bg-emerald-500'}`}
+            className={`h-full rounded-full transition-all duration-500 ${overCapacity ? 'bg-red-500' : weightPct > 80 ? 'bg-yellow-500' : 'bg-green-500'}`}
             style={{ width: `${weightPct}%` }}
           />
         </div>
         <div className="flex justify-between mt-2 text-xs text-slate-400">
           <span>Total Value: <span className="text-yellow-400 font-bold">${totalValue}</span></span>
-          <span>Optimal: <span className="text-purple-400 font-bold">${optimal.value}</span></span>
-          <span>Match: <span className={`font-bold ${efficiency === 100 ? 'text-emerald-400' : 'text-slate-300'}`}>{efficiency}%</span></span>
+          <span>Optimal: <span className="text-green-400 font-bold">${optimal.value}</span></span>
+          <span>Match: <span className={`font-bold ${efficiency === 100 ? 'text-green-400' : 'text-slate-300'}`}>{efficiency}%</span></span>
         </div>
       </div>
 
@@ -147,7 +147,7 @@ export default function KnapsackGame({ items = DEFAULT_ITEMS, capacity = 10, onS
               disabled={wouldOverflow}
               className={`relative p-3 rounded-xl border-2 text-left transition-all duration-200 hover:scale-105 active:scale-95 ${
                 isSelected
-                  ? 'border-purple-400 bg-purple-900/40'
+                  ? 'border-green-400 bg-green-900/40'
                   : wouldOverflow
                   ? 'border-slate-700 bg-slate-800/30 opacity-40 cursor-not-allowed'
                   : 'border-slate-600 bg-slate-800/50 hover:border-slate-400'
@@ -157,7 +157,7 @@ export default function KnapsackGame({ items = DEFAULT_ITEMS, capacity = 10, onS
                 <div className="absolute -top-1 -right-1 bg-amber-500 rounded-full w-5 h-5 flex items-center justify-center text-xs">★</div>
               )}
               {isSelected && (
-                <div className="absolute -top-1 -right-1 bg-purple-500 rounded-full w-5 h-5 flex items-center justify-center text-xs">✓</div>
+                <div className="absolute -top-1 -right-1 bg-green-500 rounded-full w-5 h-5 flex items-center justify-center text-xs">✓</div>
               )}
               <div className="text-2xl mb-1">{item.emoji}</div>
               <div className="text-white text-xs font-semibold">{item.name}</div>

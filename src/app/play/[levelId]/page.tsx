@@ -12,6 +12,7 @@ import GraphColoringGame from "../../../components/GraphColoringGame";
 import SortingGame from "../../../components/SortingGame";
 import AIChatbot from "../../../components/AIChatbot";
 import FeedbackModal from "../../../components/FeedbackModal";
+import GameIcon from "../../../components/GameIcon";
 
 export default function PlayPage() {
   const [mounted, setMounted] = useState(false);
@@ -176,7 +177,7 @@ export default function PlayPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#020617] text-slate-100 font-sans selection:bg-cyan-500/30 overflow-x-hidden">
+    <div className="min-h-screen bg-[#020617] text-slate-100 font-sans selection:bg-green-500/30 overflow-x-hidden">
       <nav className="border-b border-white/5 bg-slate-900/50 backdrop-blur-xl sticky top-0 z-40">
         <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
           <Link href={`/levels/${world.id}`} className="flex items-center gap-2 text-slate-400 hover:text-white transition-colors group">
@@ -186,7 +187,7 @@ export default function PlayPage() {
           <div className="flex items-center gap-6">
             <div className="h-1 w-32 bg-slate-800 rounded-full overflow-hidden">
               <div 
-                className="h-full bg-cyan-500 rounded-full transition-all duration-1000" 
+                className="h-full bg-green-500 rounded-full transition-all duration-1000" 
                 style={{ width: `${(level.levelNumber / world.levels.length) * 100}%` }}
               ></div>
             </div>
@@ -198,15 +199,16 @@ export default function PlayPage() {
       <main className="max-w-7xl mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 min-h-[calc(100vh-8rem)]">
         <div className="lg:col-span-8 flex flex-col gap-6">
           <div className="flex-1 glass-panel rounded-[2.5rem] relative overflow-y-auto overflow-x-hidden group shadow-[0_30px_60px_-15px_rgba(0,0,0,0.8)] min-h-[500px]">
-            <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/5 via-transparent to-purple-500/5 opacity-50 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-br from-green-500/5 via-transparent to-green-500/5 opacity-50 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
             <div className="pt-8 px-8 z-10 w-full relative space-y-4">
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
                 <div>
-                  <h1 className="text-3xl sm:text-4xl font-black tracking-tighter bg-gradient-to-r from-emerald-100 via-white to-cyan-100 bg-clip-text text-transparent drop-shadow-md">
+                  <h1 className="text-3xl sm:text-4xl font-black tracking-tighter bg-gradient-to-r from-green-100 via-white to-green-100 bg-clip-text text-transparent drop-shadow-md flex items-center gap-4">
+                    <GameIcon type={level.algorithmType} size={36} className="text-green-500" />
                     {level.title}
                   </h1>
                   <div className="flex items-center gap-3 mt-2">
-                    <span className="px-2 py-0.5 rounded bg-cyan-500/10 border border-cyan-500/20 text-[10px] font-bold text-cyan-400 uppercase tracking-wider">Mission Active</span>
+                    <span className="px-2 py-0.5 rounded bg-green-500/10 border border-green-500/20 text-[10px] font-bold text-green-400 uppercase tracking-wider">Mission Active</span>
                     <span className="text-slate-500 text-[10px] font-bold uppercase tracking-widest">{level.intro.complexity}</span>
                   </div>
                 </div>
@@ -232,7 +234,7 @@ export default function PlayPage() {
               )}
 
               <div className="p-4 bg-black/30 border border-white/5 rounded-2xl shadow-inner backdrop-blur-sm">
-                <div className="text-[10px] font-black text-cyan-500/80 uppercase tracking-[0.2em] mb-1">Problem Briefing</div>
+                <div className="text-[10px] font-black text-green-500/80 uppercase tracking-[0.2em] mb-1">Problem Briefing</div>
                 <p className="text-sm text-slate-300 leading-relaxed italic">"{level.intro.description}"</p>
               </div>
             </div>
@@ -299,8 +301,8 @@ export default function PlayPage() {
           <div className="flex-1 overflow-y-auto pr-2 space-y-6">
             <div className="glass-panel rounded-[2rem] p-8 space-y-8 shadow-[0_20px_40px_-10px_rgba(0,0,0,0.5)]">
               <div className="space-y-4 text-center relative">
-                <div className="absolute inset-0 bg-cyan-500/20 blur-3xl rounded-full opacity-30"></div>
-                <div className="relative z-10 inline-block px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] font-black uppercase tracking-[0.2em] drop-shadow-[0_0_8px_rgba(16,185,129,0.8)]">Objective Active</div>
+                <div className="absolute inset-0 bg-green-500/20 blur-3xl rounded-full opacity-30"></div>
+                <div className="relative z-10 inline-block px-3 py-1 rounded-full bg-green-500/10 border border-green-500/30 text-green-400 text-[10px] font-black uppercase tracking-[0.2em] drop-shadow-[0_0_8px_rgba(16,185,129,0.8)]">Objective Active</div>
                 <h2 className="relative z-10 text-2xl font-black tracking-tight text-white drop-shadow-md">Mission Control</h2>
               </div>
               <div className="space-y-4">
@@ -309,7 +311,7 @@ export default function PlayPage() {
                   disabled={isSolving || isResolvedByAgent || (userSolution.length === 0 && !['nqueens', 'constraint', 'sorting'].includes(level.algorithmType))}
                   className="group relative w-full overflow-hidden rounded-[1.25rem] p-[1.5px] shadow-xl transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] disabled:opacity-40"
                 >
-                  <div className="absolute inset-0 bg-gradient-to-r from-emerald-500 via-cyan-500 to-blue-600 animate-gradient-x"></div>
+                  <div className="absolute inset-0 bg-gradient-to-r from-green-500 via-white to-green-600 animate-gradient-x"></div>
                   <div className="relative flex items-center justify-center gap-2 py-4 px-6 bg-slate-900 rounded-[1.15rem] transition-colors group-hover:bg-slate-950">
                     <span className="text-white font-black uppercase tracking-widest text-sm">{isResolvedByAgent ? 'Solved by Agent' : 'Execute Submission'}</span>
                   </div>
@@ -318,14 +320,14 @@ export default function PlayPage() {
                   nextLevel ? (
                     <Link 
                       href={`/play/${nextLevel.id}`} 
-                      className="w-full py-4 bg-cyan-600 text-white rounded-[1.25rem] hover:bg-cyan-500 transition-all duration-300 font-black text-xs uppercase tracking-widest flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(6,182,212,0.3)] animate-bounce"
+                      className="w-full py-4 bg-green-600 text-white rounded-[1.25rem] hover:bg-green-500 transition-all duration-300 font-black text-xs uppercase tracking-widest flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(6,182,212,0.3)] animate-bounce"
                     >
                       Next Problem 🏁
                     </Link>
                   ) : (
                     <Link 
                       href={`/levels/${world.id}`} 
-                      className="w-full py-4 bg-emerald-600 text-white rounded-[1.25rem] hover:bg-emerald-500 transition-all font-black text-xs uppercase tracking-widest flex items-center justify-center gap-2"
+                      className="w-full py-4 bg-green-600 text-white rounded-[1.25rem] hover:bg-green-500 transition-all font-black text-xs uppercase tracking-widest flex items-center justify-center gap-2"
                     >
                       Back to World 🗺️
                     </Link>
@@ -343,7 +345,7 @@ export default function PlayPage() {
                   <div className="flex gap-4">
                     <div>
                       <div className="text-[8px] uppercase font-black text-slate-500">Complexity</div>
-                      <div className="text-[10px] font-bold text-cyan-400">{level.intro.complexity}</div>
+                      <div className="text-[10px] font-bold text-green-400">{level.intro.complexity}</div>
                     </div>
                   </div>
                 )}

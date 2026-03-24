@@ -3,15 +3,15 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        primary: "#7C3AED",
-        accent: "#06B6D4",
-        bg: "#020617",
+        primary: "#86EFAC", // even lighter green (Green 300)
+        accent: "#FFFFFF", // white
+        bg: "#000000", // black
         cyber: {
-          cyan: '#00f0ff',
-          purple: '#b026ff',
-          emerald: '#00ffa3',
-          dark: '#030712',
-          glass: 'rgba(255, 255, 255, 0.03)'
+          cyan: '#FFFFFF',
+          purple: '#86EFAC',
+          emerald: '#00FF00',
+          dark: '#000000',
+          glass: 'rgba(134, 239, 172, 0.05)'
         }
       },
       animation: {

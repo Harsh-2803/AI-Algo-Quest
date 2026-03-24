@@ -6,6 +6,7 @@ import { useStore, initializeStore } from '../../store/useStore';
 import { algorithmWorlds } from '../levelsData';
 import { AlgorithmType } from '../../types/index';
 import EducationalBanner from '../../components/EducationalBanner';
+import GameIcon from '../../components/GameIcon';
 
 export default function WorldsPage() {
   const [mounted, setMounted] = useState(false);
@@ -37,7 +38,9 @@ export default function WorldsPage() {
         {algorithmWorlds.map((world) => (
           <Link key={world.id} href={`/levels/${world.id}`}>
             <div className={`bg-gradient-to-br ${world.color} rounded-xl p-6 cursor-pointer transform hover:scale-105 transition duration-300 border border-opacity-20 border-white h-full`}>
-              <div className="text-6xl mb-4">{world.icon}</div>
+              <div className="mb-4">
+                <GameIcon type={world.id} size={64} className="text-white drop-shadow-[0_0_12px_rgba(255,255,255,0.6)]" />
+              </div>
               
               <h2 className="text-2xl font-bold text-white mb-2">{world.name}</h2>
               
@@ -88,7 +91,7 @@ export default function WorldsPage() {
             <div className="text-sm text-slate-400">Total Score</div>
           </div>
           <div className="text-center">
-            <div className="text-3xl font-bold text-emerald-400 mb-1">
+            <div className="text-3xl font-bold text-green-400 mb-1">
               {store.progress.unlockedWorlds.length}
             </div>
             <div className="text-sm text-slate-400">Worlds Unlocked</div>

@@ -81,7 +81,7 @@ export default function AIChatbot({ context }: { context?: string }) {
               <div className="text-white font-bold text-sm">AI Algorithm Tutor</div>
               <div className="flex items-center gap-1">
                 <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
-                <span className="text-xs text-purple-200">Powered by Gemini AI</span>
+                <span className="text-xs text-green-200">Powered by Gemini AI</span>
               </div>
             </div>
           </div>
@@ -113,9 +113,9 @@ export default function AIChatbot({ context }: { context?: string }) {
                 <div className="text-lg mr-2">🤖</div>
                 <div className="px-4 py-2 rounded-2xl rounded-tl-sm text-sm" style={{ background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.1)' }}>
                   <span className="inline-flex gap-1">
-                    <span className="w-2 h-2 bg-purple-400 rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></span>
-                    <span className="w-2 h-2 bg-purple-400 rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></span>
-                    <span className="w-2 h-2 bg-purple-400 rounded-full animate-bounce" style={{ animationDelay: '300ms' }}></span>
+                    <span className="w-2 h-2 bg-green-400 rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></span>
+                    <span className="w-2 h-2 bg-green-400 rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></span>
+                    <span className="w-2 h-2 bg-green-400 rounded-full animate-bounce" style={{ animationDelay: '300ms' }}></span>
                   </span>
                 </div>
               </div>
@@ -130,7 +130,7 @@ export default function AIChatbot({ context }: { context?: string }) {
                 <button
                   key={s}
                   onClick={() => sendMessage(s)}
-                  className="text-xs px-2 py-1 rounded-full text-purple-200 hover:text-white transition-all hover:scale-105"
+                  className="text-xs px-2 py-1 rounded-full text-green-200 hover:text-white transition-all hover:scale-105"
                   style={{ background: 'rgba(124,58,237,0.3)', border: '1px solid rgba(124,58,237,0.5)' }}
                 >
                   {s}
@@ -149,7 +149,7 @@ export default function AIChatbot({ context }: { context?: string }) {
                 onKeyDown={e => e.key === 'Enter' && sendMessage()}
                 placeholder="Ask about algorithms..."
                 disabled={loading}
-                className="flex-1 px-3 py-2 rounded-xl text-sm text-white placeholder-slate-500 outline-none focus:ring-1 focus:ring-purple-500"
+                className="flex-1 px-3 py-2 rounded-xl text-sm text-white placeholder-slate-500 outline-none focus:ring-1 focus:ring-green-500"
                 style={{ background: 'rgba(255,255,255,0.07)', border: '1px solid rgba(124,58,237,0.3)' }}
               />
               <button

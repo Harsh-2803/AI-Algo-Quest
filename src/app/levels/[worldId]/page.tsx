@@ -7,6 +7,7 @@ import { useStore, initializeStore } from '../../../store/useStore';
 import { algorithmWorlds } from '../../levelsData';
 import { AlgorithmType } from '../../../types/index';
 import EducationalBanner from '../../../components/EducationalBanner';
+import GameIcon from '../../../components/GameIcon';
 
 export default function LevelsPage() {
   const [mounted, setMounted] = useState(false);
@@ -45,7 +46,9 @@ export default function LevelsPage() {
       </Link>
 
       <div className="mb-12">
-        <div className="text-6xl mb-3">{world.icon}</div>
+        <div className="mb-4">
+          <GameIcon type={world.id} size={56} className="text-white drop-shadow-[0_0_12px_rgba(255,255,255,0.6)]" />
+        </div>
         <h1 className="text-5xl font-bold text-white mb-2">{world.name}</h1>
         <p className="text-xl text-slate-400 mb-4">{world.description}</p>
       </div>
@@ -62,7 +65,7 @@ export default function LevelsPage() {
               <div
                 className={`rounded-xl p-6 border-2 transition transform ${
                   isCompleted
-                    ? 'bg-gradient-to-br from-emerald-900 to-emerald-950 border-emerald-500 hover:scale-105 cursor-pointer'
+                    ? 'bg-gradient-to-br from-green-900 to-green-950 border-green-500 hover:scale-105 cursor-pointer'
                     : isNextLevel
                     ? 'bg-gradient-to-br from-slate-800 to-slate-900 border-slate-600 hover:scale-105 cursor-pointer'
                     : 'bg-gradient-to-br from-slate-900 to-slate-950 border-slate-700 cursor-not-allowed opacity-60'
@@ -74,9 +77,14 @@ export default function LevelsPage() {
                 )}
 
                 <div className="flex items-start justify-between mb-3">
-                  <div>
-                    <h3 className="text-2xl font-bold text-white">{level.title}</h3>
-                    <p className="text-sm text-slate-400 mt-1">{level.description}</p>
+                  <div className="flex items-start gap-3">
+                    <div className="mt-1">
+                      <GameIcon type={level.algorithmType} size={28} className="text-green-500 drop-shadow-[0_0_8px_rgba(34,197,94,0.5)]" />
+                    </div>
+                    <div>
+                      <h3 className="text-2xl font-bold text-white">{level.title}</h3>
+                      <p className="text-sm text-slate-400 mt-1">{level.description}</p>
+                    </div>
                   </div>
                   <div className="text-lg font-semibold px-3 py-1 rounded-full bg-white bg-opacity-10 text-white whitespace-nowrap">
                     {level.difficulty}
