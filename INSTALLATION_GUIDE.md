@@ -1,4 +1,4 @@
-# Installation Guide - AI Algo Quest
+# Installation Guide - Algo-Learn
 
 ## ✅ Code Fixes Applied
 
@@ -41,7 +41,7 @@ Both should show version numbers (e.g., `v20.11.0`, `10.2.4`)
 After Node.js is installed, run:
 
 ```powershell
-cd c:\Users\aravi\ai-algo-quest
+cd c:\Users\aravi\algo-learn
 npm install
 ```
 
@@ -88,7 +88,7 @@ npm run build        # Build for Vercel
 ## 📁 Project Structure
 
 ```
-ai-algo-quest/
+algo-learn/
 ├─ src/
 │  ├─ app/              # Next.js 13 App Router pages
 │  ├─ components/       # React components (all ✅ working)

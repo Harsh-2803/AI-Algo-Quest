@@ -1,4 +1,4 @@
-# Error Resolution Guide - AI Algo Quest
+# Error Resolution Guide - Algo-Learn
 
 ## 🔴 Current Errors Summary
 
@@ -43,13 +43,13 @@ v20.11.0
 
 ### Step 3: Run Setup Script (Recommended)
 ```powershell
-cd c:\Users\aravi\ai-algo-quest
+cd c:\Users\aravi\algo-learn
 PowerShell -ExecutionPolicy Bypass -File setup.ps1
 ```
 
 ### Step 4: Manual Installation (Alternative)
 ```powershell
-cd c:\Users\aravi\ai-algo-quest
+cd c:\Users\aravi\algo-learn
 npm install
 ```
 
@@ -121,7 +121,7 @@ Node.js is not installed on your system
 ### ERROR: "pip install" or other non-npm commands
 ```
 You're running Python commands instead of npm
-→ Make sure you're in: c:\Users\aravi\ai-algo-quest
+→ Make sure you're in: c:\Users\aravi\algo-learn
 → Run: npm install (not pip install)
 ```
 
@@ -194,7 +194,7 @@ Should complete without errors
 **Open PowerShell and run ONE command:**
 
 ```powershell
-cd c:\Users\aravi\ai-algo-quest && npm install
+cd c:\Users\aravi\algo-learn && npm install
 ```
 
 That's it! All 89 errors will be eliminated instantly. ✨

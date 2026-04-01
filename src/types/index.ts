@@ -6,6 +6,8 @@ export interface GraphNode {
   x?: number;
   y?: number;
   weight?: number;
+  h?: number;
+  f?: number;
 }
 
 export interface GraphEdge {

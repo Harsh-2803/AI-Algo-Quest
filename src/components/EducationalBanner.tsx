@@ -9,7 +9,7 @@ export default function EducationalBanner() {
             Welcome to an Interactive Learning Experience
           </h2>
           <p className="text-slate-400 mb-6 leading-relaxed font-light text-lg">
-            <span className="text-green-300 font-bold">AI Algo Quest</span> is a comprehensive gamified learning platform designed to teach fundamental algorithms 
+            <span className="text-green-300 font-bold">Algo-Learn</span> is a comprehensive gamified learning platform designed to teach fundamental algorithms 
             through interactive visualizations, hands-on problem solving, and detailed educational explanations. This is not just a game—
             it's a structured learning environment where every challenge teaches you real-world algorithmic concepts.
           </p>

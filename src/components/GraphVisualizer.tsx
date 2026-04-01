@@ -40,6 +40,8 @@ export default function GraphVisualizer({
       weight: e.weight ?? 1 
     }));
 
+    const isAStar = safeNodes.some((n: any) => n.f !== undefined);
+
     // Definitions and Markers
     const defs = svg.append("defs");
     
@@ -151,12 +153,23 @@ export default function GraphVisualizer({
     // Node text labels
     node.append("text")
       .attr("text-anchor", "middle")
-      .attr("dy", 5)
+      .attr("dy", (d: any) => isAStar ? -2 : 5)
       .attr("fill", "#f8fafc")
       .attr("font-size", 12)
       .attr("font-weight", "bold")
       .attr("pointer-events", "none")
       .text((d: any) => d.label || d.id);
+
+    if (isAStar) {
+      node.append("text")
+        .attr("text-anchor", "middle")
+        .attr("dy", 12)
+        .attr("fill", "#94a3b8")
+        .attr("font-size", 10)
+        .attr("font-weight", "600")
+        .attr("pointer-events", "none")
+        .text((d: any) => `f(n)=${d.f ?? 0}`);
+    }
 
     // Traversal Order indicator (badge with number)
     const highlightedNodes = node.filter((d: any) => highlight.includes(d.id));

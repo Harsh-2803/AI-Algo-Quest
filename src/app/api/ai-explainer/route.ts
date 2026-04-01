@@ -15,15 +15,60 @@ export async function POST(req: NextRequest) {
     }
 
     if (!GEMINI_API_KEY) {
+      // Offline fallback semantic analysis
+      const textCode = code.toLowerCase();
+      
+      let algName = "Generic Script";
+      let exp = "This code fragment structurally resembles standard imperative logic. It executes sequential operations but lacks distinct advanced algorithmic paradigms.";
+      let time = "O(n) generally assumed";
+      let space = "O(1) temporary variables";
+      let use = "General scripting, data formatting, sequential processing.";
+      let steps = ["Memory allocation", "Data iteration/processing", "Result return/output"];
+      let improvements = ["Consider abstracting into modular functions", "Evaluate edge cases involving null payloads"];
+
+      if (textCode.includes('for') && textCode.includes('swap') && textCode.includes('- 1')) {
+        algName = "Bubble Sort (Detected Offline)";
+        exp = "The code likely implements Bubble Sort by utilizing nested iteration. It sequentially assesses adjacent elements, continually swapping inversion pairs to propagate the localized maximum to the structural boundary.";
+        time = "O(N²)";
+        space = "O(1)";
+        use = "Educational illustrations, minor ad-hoc list operations.";
+        steps = ["Iterate array elements", "Compare adjacent pointers", "Swap values if structurally misaligned"];
+        improvements = ["Implement a 'swapped' boolean flag to break execution early", "Replace with a structurally faster N_log_N algorithm like Mergesort for scale"];
+      } else if (textCode.includes('dfs') || (textCode.includes('stack') && textCode.includes('pop'))) {
+        algName = "Depth-First Traverse / Search";
+        exp = "This resembles Depth First Search. It exploits a LIFO context—either explicitly via stack arrays or implicitly via system call stack recursion—to pierce down paths deeply before unwinding horizontally.";
+        time = "O(V + E)";
+        space = "O(h) where h equals maximum graph trajectory depth";
+        use = "Topological sorting, maze traversal, strong component parsing.";
+        steps = ["Push vertex to contextual stack", "Designate memory footprint as 'visited'", "Iteratively expand unvisited lateral edges"];
+        improvements = ["Guard recursion to avoid StackOverflowError", "Check isolated graph clusters intentionally if disconnected"];
+      } else if (textCode.includes('bfs') || (textCode.includes('queue') && textCode.includes('shift'))) {
+        algName = "Breadth-First Traverse / Search";
+        exp = "The code aligns tightly with Breadth First Search parameters. Iterating over a FIFO queue guarantees that proximity boundaries expand identically, assuring optimal short paths on unweighted network grids.";
+        time = "O(V + E)";
+        space = "O(w) where w represents maximum tier width";
+        use = "Peer-to-peer data flooding, shortest non-weighted pathing, GPS node exploration.";
+        steps = ["Initialize origin node locally", "Queue origin into FIFO structure", "Resolve layer boundaries iteratively"];
+        improvements = ["Optimize array 'shift()' ops (which are O(N) natively in JS) via true linked lists", "Utilize bi-directional search for intense scales"];
+      } else if (textCode.includes('if') && textCode.includes('return') && textCode.includes('(') && textCode.includes(')')) {
+        algName = "Recursive Function";
+        exp = "The script demonstrates functional recursion. Characterized by invoking a local scope copy of itself to process structurally smaller subproblems until colliding with an explicit base termination case.";
+        time = "Varies massively explicitly defined by recurrence relations";
+        space = "O(recursion depth) directly utilizing call stack frames";
+        use = "Mathematical theorems (Fibonacci, Tower of Hanoi), Tree traversals, dynamic state parsing.";
+        steps = ["Evaluate Base terminating condition", "Extract localized operation matrix", "Execute recursive call shifting bounds"];
+        improvements = ["Memoize intermediate overlapping responses to mitigate O(2^N) explosions", "Attempt restructuring via bottom-up dynamic loops to flatten call stack constraints"];
+      }
+      
       return NextResponse.json({
         analysis: {
-          algorithmName: "Algorithm Detected",
-          explanation: "This looks like a computer science algorithm. Connect a Gemini API key to get detailed AI-powered analysis!",
-          timeComplexity: "Varies",
-          spaceComplexity: "Varies",
-          realWorldUse: "Set GEMINI_API_KEY in .env.local for full AI analysis",
-          keySteps: ["Step 1: Initialize data structure", "Step 2: Process elements", "Step 3: Return result"],
-          improvements: ["Add error handling", "Consider edge cases"]
+          algorithmName: algName,
+          explanation: exp,
+          timeComplexity: time,
+          spaceComplexity: space,
+          realWorldUse: use,
+          keySteps: steps,
+          improvements: improvements
         }
       });
     }

@@ -1,6 +1,6 @@
-# AI Algo Quest
+# Algo-Learn
 
-**AI Algo Quest** is a gamified learning platform that teaches core AI algorithms through interactive, visual gameplay.
+**Algo-Learn** is a gamified learning platform that teaches core AI algorithms through interactive, visual gameplay.
 
 ## Features
 - Interactive visualizations for BFS, DFS, A*.
@@ -51,7 +51,7 @@ npm run lint
 ## Project Structure
 
 ```
-ai-algo-quest/
+algo-learn/
 ├─ .github/
 │  └─ workflows/ci.yml              # GitHub Actions CI/CD
 ├─ .vscode/
@@ -166,7 +166,7 @@ Install the recommended extensions from `.vscode/extensions.json`:
 
 Create a `.env.local` file for local development:
 ```
-NEXT_PUBLIC_APP_NAME=AI Algo Quest
+NEXT_PUBLIC_APP_NAME=Algo-Learn
 ```
 
 No additional API keys required for basic functionality.
@@ -177,16 +177,16 @@ No additional API keys required for basic functionality.
 ```bash
 git init
 git add .
-git commit -m "Initial commit: AI Algo Quest"
+git commit -m "Initial commit: Algo-Learn"
 git branch -M main
-git remote add origin https://github.com/<your-username>/ai-algo-quest.git
+git remote add origin https://github.com/<your-username>/algo-learn.git
 git push -u origin main
 ```
 
 ### 2. Deploy to Vercel
 1. Sign in to [Vercel](https://vercel.com)
 2. Click **New Project** → **Import Git Repository**
-3. Select your `ai-algo-quest` repository
+3. Select your `algo-learn` repository
 4. Vercel auto-detects Next.js
 5. **Build Command**: `npm run build`
 6. **Output Directory**: `.next`

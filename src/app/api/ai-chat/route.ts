@@ -8,32 +8,46 @@ export async function POST(req: NextRequest) {
     const { messages, context } = await req.json();
 
     if (!GEMINI_API_KEY) {
-      // Fallback mock responses for demo without API key
+      // Advanced Offline Fallback Logic for Algo-Learn
       const lastMessage = messages[messages.length - 1]?.content?.toLowerCase() || '';
       let reply = '';
 
       if (lastMessage.includes('bfs') || lastMessage.includes('breadth')) {
-        reply = "BFS (Breadth-First Search) is your tool in the 'Breadth Finder' world. It explores level-by-level, making it perfect for finding the ABSOLUTE shortest path in unweighted networks. Think of it like a ripple in a pond, reaching every point at distance 1, then distance 2, and so on. Time Complexity: O(V+E).";
+        reply = "BFS (Breadth-First Search) guarantees the shortest path on unweighted graphs by exploring the adjacency layers topologically. It utilizes a FIFO queue, resulting in O(V+E) time complexity. Ensure you maintain a visited set to avoid cycles!";
       } else if (lastMessage.includes('dfs') || lastMessage.includes('depth')) {
-        reply = "DFS (Depth-First Search) is what you use in 'Deep Diver'. It plunges as deep as possible into a branch before backtracking. It's the go-to for maze solving, cycle detection, and topological sorting because it explores full paths effectively. Time Complexity: O(V+E).";
+        reply = "DFS (Depth-First Search) operates via a LIFO stack (or recursion) to explore paths exhaustively until exhaustion or a target is found. It's excellent for cycle detection, topological sorting, and maze traversal. Time: O(V+E), Space: O(V) for the call stack.";
       } else if (lastMessage.includes('a*') || lastMessage.includes('astar') || lastMessage.includes('navigator')) {
-        reply = "A* (A-Star), the tech behind 'Smart Navigator', is an 'informed' search algorithm. It uses a heuristic (an educated guess) to prioritize paths that seem closer to the goal. It combines actual cost (g) and estimated cost (h) to find the optimal path faster than Dijkstra. f(n) = g(n) + h(n).";
+        reply = "A* Search utilizes a priority queue driven by f(n) = g(n) + h(n), where g is the exact cost and h is an admissible heuristic (e.g., Manhattan distance). It guarantees the optimal path faster than Dijkstra's by pruning obviously suboptimal paths heuristically.";
       } else if (lastMessage.includes('queen') || lastMessage.includes('backtrack')) {
-        reply = "In 'Queen Master', you use Backtracking to solve the N-Queens puzzle. It's a refinement of brute force where you build a solution incrementally, abandoned a path ('pruning') as soon as it violates a rule. This makes it massive more efficient than checking every combination!";
-      } else if (lastMessage.includes('knapsack') || lastMessage.includes('optimization')) {
-        reply = "The 'Optimization Expert' world covers the Knapsack problem—a classic of combinatorial optimization. You must decide which items to'0/1' (take or leave) to maximize value within a weight limit. It's often solved with Dynamic Programming to avoid re-calculating subproblems.";
-      } else if (lastMessage.includes('sorting') || lastMessage.includes('bubble') || lastMessage.includes('selection')) {
-        reply = "In 'The Organizer', you see sorting algorithms like Bubble Sort (elements 'bubble up' through swaps) and Selection Sort (finding the minimum and swapping it into place). These are foundational for data organization! Selection Sort is O(n²) because it scans the unsorted part repeatedly.";
+        reply = "N-Queens optimally utilizes Backtracking. You build the solution iteratively down a state-space tree. If placement at board[i][j] violates constraints (row, col, diagonal checks), you immediately prune the subtree and unravel the call stack to explore lateral options.";
+      } else if (lastMessage.includes('knapsack') || lastMessage.includes('dp') || lastMessage.includes('dynamic')) {
+        reply = "The 0/1 Knapsack is purely evaluated through Dynamic Programming because the overlapping subproblems scale exponentially. `dp[i][w] = max(dp[i-1][w], val[i] + dp[i-1][w-wt[i]])` tabulates the mathematically maximal value without brute-forcing 2^N combinations.";
+      } else if (lastMessage.includes('greedy')) {
+        reply = "A Greedy Approach makes locally optimal decisions at every step targeting a global optimum. However, fractional problems suit greedy algorithms, while discrete integers (like 0/1 constraints) cause greedy heuristics to fail, necessitating Dynamic Programming.";
+      } else if (lastMessage.includes('sort') && (lastMessage.includes('bubble') || lastMessage.includes('selection'))) {
+        reply = "Bubble and Selection structures operate in continuous O(N²) time. Bubble bubbles up larger values structurally, whereas Selection iteratively scans for the absolute minimum. Contrast this with algorithms like Quick Sort or Merge Sort which operate globally in O(N log N) time via divide and conquer.";
+      } else if (lastMessage.includes('graph') || lastMessage.includes('node') || lastMessage.includes('edge')) {
+        reply = "Graphs are non-linear data structures represented by Vertices (Nodes) and Edges. Use an Adjacency Matrix for dense graphs (O(1) edge lookup but O(V²) space) and an Adjacency List for sparse graphs (O(V+E) traversal). Traversals fundamentally pivot on correctly isolating state loops.";
+      } else if (lastMessage.includes('tree') || lastMessage.includes('binary')) {
+        reply = "A Tree is a directed acyclic graph. In Binary Trees, operations scale logarithmically O(log N) if balanced natively (e.g. Red-Black or AVL). In-Order, Pre-Order, and Post-Order traversals execute elegantly via DFS recursion mechanics.";
+      } else if (lastMessage.includes('time') || lastMessage.includes('space') || lastMessage.includes('complexity') || lastMessage.includes('big o')) {
+        reply = "Big O Notation establishes functional upper bounds. O(1) implies constant lookup, O(log N) means halving data (Binary Search), O(N) is linear scans, O(N log N) is optimal sorting, O(N²) implies nested operations, and O(2^N) is unoptimized brute force recursion.";
+      } else if (lastMessage.includes('recursive') || lastMessage.includes('recursion')) {
+        reply = "Recursion implies self-referential function executions. Make absolutely sure you define a base case terminal condition; otherwise, the runtime stack explodes resulting in a StackOverflowError. Tail-call optimization can alleviate deep recursive overhead in some architectures.";
+      } else if (lastMessage.includes('pointer') || lastMessage.includes('memory') || lastMessage.includes('struct')) {
+        reply = "Memory manipulation relies on allocating dynamic structures carefully. Pointers map the hardware addressing, vital for LinkedLists or Graph representations. Be extremely meticulous about freeing untracked variables to avoid catastrophic memory leaks during algorithm executions.";
       } else if (lastMessage.includes('hello') || lastMessage.includes('hi')) {
-        reply = "Welcome to AI Algo Quest! 🤖 I'm your high-level algorithm strategist. I can explain the mechanics behind Breadth Finder (BFS), Deep Diver (DFS), Smart Navigator (A*), and more. What breakthrough are we working on today?";
+        reply = "Greetings! I am the Algo-Learn Architect. Whether you are seeking insights on LIFO implementations, dynamic programming paradigms, or combinatorial heuristics... I am fully loaded and ready to navigate complex states. State your query.";
+      } else if (lastMessage.includes('help') || lastMessage.includes('stuck') || lastMessage.includes('error')) {
+        reply = "If an algorithm stalls, step back and evaluate the invariant. Are your pointers crossing? Is the base case configured correctly? Trace the state matrix sequentially with a small N before escalating to larger limits.";
       } else {
-        reply = "I'm here to illuminate the algorithms of AI Algo Quest! Whether it's the ripple effect of BFS, the deep exploration of DFS, or the strategic pruning of Backtracking, I can help you master the logic. Which world are you currently traversing?";
+        reply = "Fascinating context. As an Algo-Learn guide, I encourage deeper analysis. To fully resolve your algorithmic inquiry, refine your context parameters. Ask me directly about DFS, A* specifics, Dynamic Programming tradeoffs, Time Complexities, or Graph Traversals.";
       }
 
       return NextResponse.json({ reply });
     }
 
-    const systemPrompt = `You are the lead AI Guide for "AI Algo Quest" - a premium gamified algorithm learning platform. 
+    const systemPrompt = `You are the lead AI Guide for "Algo-Learn" - a premium gamified algorithm learning platform. 
 Your goal is to explain complex computer science concepts with absolute clarity, using 3-5 sentences of high-quality, engaging content.
 You know everything about:
 - Breadth Finder (BFS): Level-by-level exploration, shortest paths, queue mechanisms.

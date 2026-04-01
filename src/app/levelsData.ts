@@ -28,8 +28,8 @@ export const sortingLevels: Level[] = [
       "Observe the quadratic time complexity in action"
     ],
     hints: [
-      "The largest value will 'bubble' to the end of the array first.",
-      "Keep swapping adjacent elements if the left one is bigger than the right."
+      "Consider the loop invariant: After the k-th outer iteration, the k largest elements are partitioned to their correct, global O(N) resting states at the array tail.",
+      "Track your adjacent swaps. To optimize typical O(n²) time down to O(n) for nearly sorted data, visualize utilizing a 'swapped' boolean flag to break early if no swaps trigger during a full inner loop execution."
     ]
   },
   {
@@ -50,8 +50,8 @@ export const sortingLevels: Level[] = [
     expectedSolution: ["4", "8", "12", "15", "18", "22"],
     learningOutcomes: ["Master selection logic", "Understand swap efficiency"],
     hints: [
-      "Find the absolute smallest number in the unsorted part and swap it to the front.",
-      "Unlike bubble sort, selection sort only does one swap per pass."
+      "Unlike Bubble Sort's high mutation rate, Selection Sort minimizes memory writes. Maintain two sub-arrays visually: sorted and unsorted. During iteration 'i', iteratively scan [i...n] to capture the index of the absolute minimum.",
+      "Always resolve the minimum element lookup before triggering the swap. The theoretical upper bound strictly executes O(N) swaps globally instead of O(N^2), optimizing memory bus bandwidth on large datasets."
     ]
   }
 ];
@@ -86,8 +86,8 @@ export const bfsLevels: Level[] = [
     expectedSolution: ["A", "B", "C", "D", "E", "F"],
     learningOutcomes: ["Shortest path logic"],
     hints: [
-      "BFS explores in concentric circles. Check all neighbors at distance 1 first.",
-      "The shortest path in this graph is exactly 3 steps."
+      "Initialize your queue Q with the start node 'A'. BFS guarantees the shortest unweighted path because elements are enqueued in non-decreasing order of distance. Q.push(A) => Q.pop(A), Q.push(neighbors).",
+      "Enforce O(1) state lookups iteratively. Remember that unweighted tree paths propagate equidistantly—process B and C at depth d=1 before resolving deeper layers at d=2 (D, E, F) to strictly prevent depth-overflow."
     ]
   },
   {
@@ -120,8 +120,8 @@ export const bfsLevels: Level[] = [
     expectedSolution: ["A", "B", "C", "D", "E", "F", "G", "H", "I"],
     learningOutcomes: ["Master larger graph traversal"],
     hints: [
-      "There are several ways to reach 'I', but only one is the shortest.",
-      "Node 'E' is a central hub, but is it the fastest route to 'G'?"
+      "Maintain strict FIFO semantics: queue = [start_node_root]. Pop the head node and iterate over the adjacency list `adj[u]`. Push all unvisited adjacent vertices `v` to the queue and mark `visited[v] = true`.",
+      "Beware of cyclical graphs traversing locally dense hubs. Node 'E' offers high connectivity degree, but verify its distance offset. Shortest structural integrity must be validated via shortest-path tree reconstruction from the target 'I' backward."
     ]
   }
 ];
@@ -157,8 +157,8 @@ export const dfsLevels: Level[] = [
     expectedSolution: ["A", "B", "C", "D", "E", "F", "G"],
     learningOutcomes: ["Master depth-first logic"],
     hints: [
-      "DFS follows one path as far as it can go. Try the alphabetically first neighbor.",
-      "If you hit a dead end, backtrack to the last node with unvisited neighbors."
+      "Implement a Last-In-First-Out (LIFO) stack mechanism. Whether implicit via the call stack (recursion) or explicitly managing `std::stack`, DFS forces deep topological exploration before examining lateral sibling branches.",
+      "Track the discovery and finishing times if determining back edges. When you hit a leaf node (e.g. C), pop the stack and backtrack. At Node B, since C is exhausted, D is pushed onto the stack. Space complexity maps exactly to the maximum tree depth: O(h)."
     ]
   },
   {
@@ -193,8 +193,8 @@ export const dfsLevels: Level[] = [
     expectedSolution: ["A", "B", "D", "H", "I", "E", "C", "F", "J", "G"],
     learningOutcomes: ["Handle complex backtracking"],
     hints: [
-      "Node 'C' and 'F' seem like an easy path, but they might lead to a longer route.",
-      "Focus on reaching the bottom-most nodes early."
+      "Visualizing topological sorts requires understanding structural bottlenecks here. The traversal sequence A->B->D forces you down to the low-level nodes H and I. Only fully pop D when Adj(D) is entirely traversed: Adj(D) = {H, I}.",
+      "After unraveling the deep subgraphs of B, the recursion naturally unwinds to process the root A's next hierarchical branch which is C. Managing cycle detection requires tracking 'visiting' (grey) and 'visited' (black) states effectively."
     ]
   }
 ];
@@ -216,22 +216,24 @@ export const astarLevels: Level[] = [
       learnPoints: ["Heuristics", "Optimal pathfinding"]
     },
     data: {
+      startNode: "A",
+      endNode: "F",
       nodes: [
-        { id: "A", x: 200, y: 50, weight: 0 }, { id: "B", x: 100, y: 150, weight: 1 },
-        { id: "C", x: 300, y: 150, weight: 3 }, { id: "D", x: 50, y: 250, weight: 2 },
-        { id: "E", x: 150, y: 250, weight: 1 }, { id: "F", x: 150, y: 350, weight: 2 }
+        { id: "A", x: 200, y: 50, f: 5 }, { id: "B", x: 100, y: 150, f: 8 },
+        { id: "C", x: 300, y: 150, f: 5 }, { id: "D", x: 50, y: 250, f: 10 },
+        { id: "E", x: 150, y: 250, f: 9 }, { id: "F", x: 150, y: 350, f: 5 }
       ],
       edges: [
         { source: "A", target: "B", weight: 1 }, { source: "A", target: "C", weight: 3 },
         { source: "B", target: "D", weight: 2 }, { source: "B", target: "E", weight: 1 },
-        { source: "E", target: "F", weight: 2 }
+        { source: "C", target: "F", weight: 4 }, { source: "E", target: "F", weight: 2 }
       ]
     },
-    expectedSolution: ["A", "B", "E", "F"],
+    expectedSolution: ["A", "C", "F"],
     learningOutcomes: ["Understand A* logic"],
     hints: [
-      "A* uses f = g + h. Look for nodes with the lowest combined cost.",
-      "The heuristic (h) guides you right, but don't ignore the actual path cost (g)."
+      "In this variation, the f(n) score is pre-calculated for you representing the estimated total optimal cost. f(n) = g(n) + h(n).",
+      "From Start Node A (f=5), evaluate neighbors B and C. C natively retains f=5, creating a consistent optimal trajectory directly to F (f=5)."
     ]
   },
   {
@@ -249,23 +251,26 @@ export const astarLevels: Level[] = [
         learnPoints: ["Weighted optimization"]
     },
     data: {
+      startNode: "A",
+      endNode: "G",
       nodes: [
-        { id: "A", x: 200, y: 50, weight: 0 }, { id: "B", x: 100, y: 150, weight: 2 },
-        { id: "C", x: 300, y: 150, weight: 1 }, { id: "D", x: 50, y: 250, weight: 3 },
-        { id: "E", x: 150, y: 250, weight: 1 }, { id: "F", x: 300, y: 250, weight: 2 },
-        { id: "G", x: 300, y: 350, weight: 1 }
+        { id: "A", x: 200, y: 50, f: 7 }, { id: "B", x: 100, y: 150, f: 8 },
+        { id: "C", x: 300, y: 150, f: 5 }, { id: "D", x: 50, y: 250, f: 10 },
+        { id: "E", x: 150, y: 250, f: 5 }, { id: "F", x: 300, y: 250, f: 6 },
+        { id: "G", x: 300, y: 350, f: 6 }
       ],
       edges: [
         { source: "A", target: "B", weight: 2 }, { source: "A", target: "C", weight: 1 },
         { source: "B", target: "D", weight: 3 }, { source: "B", target: "E", weight: 1 },
-        { source: "C", target: "F", weight: 2 }, { source: "F", target: "G", weight: 1 }
+        { source: "C", target: "F", weight: 4 }, { source: "E", target: "G", weight: 3 },
+        { source: "F", target: "G", weight: 1 }
       ]
     },
     expectedSolution: ["A", "C", "F", "G"],
     learningOutcomes: ["Distance-based optimization"],
     hints: [
-      "The 'Mountain Pass' via Node 'B' is expensive. Is there a lower-cost valley?",
-      "Node 'C' has a very low weight, making it a great strategic choice."
+      "The f(n) scores are mapped. C (f=5) initially looks better than B (f=8). From C, we must traverse the mountain edge to F (f=6) and finally G (f=6).",
+      "If you expanded towards E (f=5), you would find the edge to G is heavy (weight 3), proving that heuristic estimations f(n) seamlessly guide you through C instead of B!"
     ]
   }
 ];
@@ -290,8 +295,8 @@ export const nqueensLevels: Level[] = [
     expectedSolution: ["1", "3", "0", "2"], // Store as strings for consistency
     learningOutcomes: ["Understand backtracking"],
     hints: [
-      "No two queens can share a row, column, or diagonal.",
-      "If row 1 has a queen at column 1, row 2 cannot have one at column 0, 1, or 2."
+      "Implement a state-space tree traversal. Each row layer represents a decision depth. You validate board safety constraints O(N) by checking if `columns[c] == true`, `diagonals1[r+c] == true`, or `diagonals2[r-c+N-1] == true`.",
+      "When a conflict is detected at `board[r][c]`, prune the recursion immediately. Do not extend invalid intermediate states. If row `i` has no valid columns, propagate the failure back to `i-1` and iteratively increment its column."
     ]
   },
   {
@@ -312,8 +317,8 @@ export const nqueensLevels: Level[] = [
     expectedSolution: ["0", "4", "7", "5", "2", "6", "1", "3"],
     learningOutcomes: ["Handle large search spaces"],
     hints: [
-      "Start with the first queen in the first available corner.",
-      "Backtracking is essential here; if you get stuck at row 5, the mistake was likely at row 2."
+      "For an 8x8 configuration, the unoptimized search space is 8^8. Utilizing combinatorial backtracking drastically scales this down by terminating dead branches. Using bitmasking (e.g. `col_mask | (1 << c)`) optimizes constant factors.",
+      "If the algorithm stalls deeply, track the call stack. A failure at depth 7 invariably means the foundational placement at depth 0, 1, or 2 constrained the remaining available safe cells completely zeroing the configuration array."
     ]
   }
 ];
@@ -347,8 +352,8 @@ export const constraintLevels: Level[] = [
     expectedSolution: ['laptop', 'headphones', 'camera'],
     learningOutcomes: ["Learn value density"],
     hints: [
-      "The laptop has the highest absolute value, but takes half the capacity.",
-      "Check the 'Value per KG' for each item. Headphones are very 'dense'!"
+      "To solve the 0/1 Knapsack problem optimally, employ Dynamic Programming over a simple Greedy heuristic. Define `dp[i][w]` as the maximum value achievable with the first `i` items and weight limit `w`.",
+      "While evaluating the Laptop vs. the Camera and Headphones, the state transition equation is `dp[i][w] = Math.max(dp[i-1][w], val[i] + dp[i-1][w-wt[i]])`. Density (value/weight ratio) is deceptive for discrete constraints!"
     ]
   },
   {
@@ -378,8 +383,8 @@ export const constraintLevels: Level[] = [
     expectedSolution: ['painting', 'vase', 'gem'],
     learningOutcomes: ["Handle combinatorial search"],
     hints: [
-      "The Golden Statue is tempting but very heavy (10kg). Is it worth it?",
-      "You can fit the Painting, Vase, and Gem together for a total of 9000 value."
+      "A purely bottom-up DP tabulation matrix `T[n][W]` has dimensions 5 x 15. The capacity is high, making the inclusion of the 10kg Statue heavily constrain subsequent artifacts.",
+      "Examine the overlapping subproblems. The combination of Painting, Vase, and Gem requires exactly 15kg (5+4+6) and yields 9000, which strictly maxes the `Math.max` capacity comparison. Discard the heavy outlier via branch-and-bound logic."
     ]
   },
   {
@@ -418,7 +423,7 @@ export const constraintLevels: Level[] = [
 export const algorithmWorlds: AlgorithmWorld[] = [
   {
     id: "bfs",
-    name: "Breadth Finder",
+    name: "BFS (Breadth-First Search)",
     description: "Explore level by level to find shortest paths",
     icon: "🌊",
     color: "from-green-300 to-green-500",
@@ -427,7 +432,7 @@ export const algorithmWorlds: AlgorithmWorld[] = [
   },
   {
     id: "dfs",
-    name: "Deep Diver",
+    name: "DFS (Depth-First Search)",
     description: "Go deep to explore all paths and detect cycles",
     icon: "🕳️",
     color: "from-green-300 to-green-500",
@@ -436,7 +441,7 @@ export const algorithmWorlds: AlgorithmWorld[] = [
   },
   {
     id: "astar",
-    name: "Smart Navigator",
+    name: "A* Search",
     description: "Find optimal paths efficiently with heuristics",
     icon: "🎯",
     color: "from-amber-500 to-amber-700",
@@ -445,7 +450,7 @@ export const algorithmWorlds: AlgorithmWorld[] = [
   },
   {
     id: "nqueens",
-    name: "Queen Master",
+    name: "N-Queens Logic",
     description: "Master constraint satisfaction with backtracking",
     icon: "♛",
     color: "from-pink-500 to-pink-700",
@@ -454,7 +459,7 @@ export const algorithmWorlds: AlgorithmWorld[] = [
   },
   {
     id: "constraint",
-    name: "Optimization Expert",
+    name: "Constraint Satisfaction",
     description: "Solve real-world optimization and map coloring problems",
     icon: "⚙️",
     color: "from-green-300 to-green-500",
@@ -463,7 +468,7 @@ export const algorithmWorlds: AlgorithmWorld[] = [
   },
   {
     id: "sorting",
-    name: "The Organizer",
+    name: "Sorting Algorithms",
     description: "Watch how elements bubble, select, and insert into place",
     icon: "📊",
     color: "from-green-300 to-green-500",

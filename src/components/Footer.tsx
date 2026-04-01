@@ -8,7 +8,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
           {/* About */}
           <div>
-            <h3 className="text-lg font-bold text-white mb-3">About AI Algo Quest</h3>
+            <h3 className="text-lg font-bold text-white mb-3">About Algo-Learn</h3>
             <p className="text-sm text-slate-400">
               A comprehensive gamified learning platform designed to teach fundamental computer science algorithms through interactive visualization, hands-on challenges, and detailed explanations.
             </p>
@@ -44,7 +44,7 @@ export default function Footer() {
             <span className="font-semibold text-slate-300">Made by:</span> Aravindh - Mithran - Harshavardhan
           </p>
           <p className="text-xs text-slate-500">
-            © 2024 AI Algo Quest - Educational Platform for Computer Science Algorithm Learning
+            © 2024 Algo-Learn - Educational Platform for Computer Science Algorithm Learning
           </p>
         </div>
 

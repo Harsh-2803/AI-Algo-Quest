@@ -32,7 +32,7 @@ export default function Home() {
           <span className="text-xs font-black uppercase tracking-[0.3em] text-green-400 drop-shadow-[0_0_8px_rgba(6,182,212,0.8)]">Next-Gen Learning Platform</span>
         </div>
         <h1 className="text-6xl sm:text-7xl font-black bg-gradient-to-br from-green-300 via-white to-green-200 bg-clip-text text-transparent mb-6 drop-shadow-sm tracking-tighter">
-          AI Algo Quest
+          Algo-Learn
         </h1>
         <p className="text-xl sm:text-2xl text-slate-400/80 mb-10 max-w-2xl mx-auto font-light leading-relaxed">
           Master computer science logic through immersive, <span className="text-green-200 font-semibold">interactive challenges</span> and beautiful visual environments.

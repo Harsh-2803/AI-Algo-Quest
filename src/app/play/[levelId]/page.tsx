@@ -253,7 +253,11 @@ export default function PlayPage() {
                   <GraphVisualizer 
                     graph={level.data} 
                     highlight={userSolution} 
-                    onNodeClick={(id: string) => setUserSolution([...userSolution, id])} 
+                    onNodeClick={(id: string) => {
+                      if (!userSolution.includes(id)) {
+                        setUserSolution([...userSolution, id]);
+                      }
+                    }} 
                   />
                 )}
                 {level.algorithmType === 'astar' && (
@@ -261,7 +265,13 @@ export default function PlayPage() {
                     graph={level.data} 
                     highlight={userSolution} 
                     path={userSolution} 
-                    onNodeClick={(id: string) => setUserSolution([...userSolution, id])} 
+                    startNode={level.data.startNode}
+                    endNode={level.data.endNode}
+                    onNodeClick={(id: string) => {
+                      if (!userSolution.includes(id)) {
+                        setUserSolution([...userSolution, id]);
+                      }
+                    }} 
                   />
                 )}
                 {level.algorithmType === 'nqueens' && (

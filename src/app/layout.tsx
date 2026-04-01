@@ -4,7 +4,7 @@ import Footer from "../components/Footer";
 import AIChatbot from "../components/AIChatbot";
 
 export const metadata = {
-  title: "AI Algo Quest - Gamified Algorithm Learning Platform",
+  title: "Algo-Learn - Gamified Algorithm Learning Platform",
   description: "Interactive learning platform for mastering computer science algorithms through gamified challenges, visual demonstrations, and comprehensive explanations"
 };
 

@@ -9,11 +9,11 @@ export default function Header() {
       <div className="flex items-center gap-4">
         <div className="relative group">
           <div className="absolute -inset-1 bg-gradient-to-r from-green-300 via-green-200 to-white rounded-xl blur opacity-70 group-hover:opacity-100 transition duration-500 animate-pulse-slow"></div>
-          <Image src="/logo.png" alt="AI Algo Quest Logo" width={48} height={48} className="relative rounded-xl border border-white/20 shadow-2xl object-cover" />
+          <Image src="/logo.png" alt="Algo-Learn Logo" width={48} height={48} className="relative rounded-xl border border-white/20 shadow-2xl object-cover" />
         </div>
         <div>
-          <h1 className="text-2xl font-black bg-clip-text text-transparent bg-gradient-to-r from-green-200 via-white to-green-300 animate-gradient-x tracking-tight drop-shadow-sm">AI Algo Quest</h1>
-          <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest mt-0.5">Learn algorithms through play</p>
+          <h1 className="text-2xl font-black bg-clip-text text-transparent bg-gradient-to-r from-green-200 via-white to-green-300 animate-gradient-x tracking-tight drop-shadow-sm">Algo-Learn</h1>
+          <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest mt-0.5">Algorithm platform</p>
         </div>
       </div>
       <nav className="flex gap-6 items-center">
